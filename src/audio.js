@@ -1,12 +1,12 @@
-import shootUrl from './assets/shoot.wav';
-import mergeUrl from './assets/merge.wav';
-import boosterUrl from './assets/booster.wav';
-import bounceBoxUrl from './assets/bounce-box.wav';
-import bounceWallUrl from './assets/bounce-wall.wav';
-import highScoreUrl from './assets/high-score.wav';
-import wallWarningUrl from './assets/wall-warning.wav';
-import themeUrl from './assets/theme-song.mp3';
-import { CONFIG } from './config.js';
+import boosterUrl from "./assets/booster.mp3";
+import bounceBoxUrl from "./assets/bounce-box.wav";
+import bounceWallUrl from "./assets/bounce-wall.mp3";
+import highScoreUrl from "./assets/high-score.mp3";
+import mergeUrl from "./assets/merge.wav";
+import shootUrl from "./assets/shoot.mp3";
+import themeUrl from "./assets/theme-song.mp3";
+import wallWarningUrl from "./assets/wall-warning.mp3";
+import { CONFIG } from "./config.js";
 
 const URLS = {
   shoot: shootUrl,
@@ -25,12 +25,12 @@ export class AudioBank {
     this.samples = {};
     for (const [name, url] of Object.entries(URLS)) {
       const el = new Audio(url);
-      el.preload = 'auto';
+      el.preload = "auto";
       this.samples[name] = el;
     }
     this.theme = new Audio(themeUrl);
     this.theme.loop = true;
-    this.theme.preload = 'auto';
+    this.theme.preload = "auto";
     this.theme.volume = A.themeVolume;
     this._last = Object.create(null);
     this.userMuted = false;
